@@ -1,8 +1,16 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Tabuada implements ImprimeTabuada {
 
     private  int tabuada = 0;
+    private List<String> resultados; //NOVA LISTA PARA GUARDAR OS RESULTADOS
+
+    public List<String> getResultados() {
+        return resultados;
+    }
 
     public int getTabuada() {
         return tabuada;
@@ -14,11 +22,15 @@ public class Tabuada implements ImprimeTabuada {
 
     public Tabuada(int tabuada) {
         this.tabuada = tabuada;
+        this.resultados = new ArrayList<String>();
     }
 
     public void imprimirTabuada(){
         for(int i = 1; i <= 10; i++){
-            System.out.println(i + " x " + tabuada + " = " + tabuada * i);
+            int resultado = tabuada * i;
+            String linha = tabuada + " x " + i + " = " + resultado;
+            System.out.println(linha);
+            resultados.add(linha);//GUARDA CADA LINHA IMPRESSA NO ARRAY RESULTADOS
        }
     }
 
